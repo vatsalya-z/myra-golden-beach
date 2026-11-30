@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import "./globals.css";
 import { SITE_NAME, SITE_URL, THEME_COLOR } from "@/lib/constants";
 import {
@@ -97,7 +98,9 @@ export const metadata: Metadata = {
     images: [`${SITE_URL}/images/og-default.jpg`],
   },
   verification: {
-    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+    google:
+      process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ||
+      "wdnakNidwz8Qk4xyUE3uUZS-Pb-OFJg9DvoFQv_kq7I",
     other: {
       ...(process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
         ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION }
@@ -160,6 +163,17 @@ export default function RootLayout({
             <ScrollToTop />
           </div>
         </MobileAppProvider>
+        <Script
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-P4QXLC8C"
+          strategy="afterInteractive"
+        />
+        <Script id="google-tag-manager-init" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+          `}
+        </Script>
       </body>
     </html>
   );
