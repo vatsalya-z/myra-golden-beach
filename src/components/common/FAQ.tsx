@@ -8,23 +8,28 @@ import { generateFAQSchema } from "@/lib/schema";
 
 interface FAQProps {
   faqs: FAQ[];
+  includeSchema?: boolean;
 }
 
-export function FAQSection({ faqs }: FAQProps) {
+export function FAQSection({ faqs, includeSchema = false }: FAQProps) {
   const [openId, setOpenId] = useState<string | null>(null);
 
   const toggle = (id: string) => setOpenId(openId === id ? null : id);
 
-  const schema = generateFAQSchema(
-    faqs.map((f) => ({ question: f.question, answer: f.answer }))
-  );
+  const schema = includeSchema
+    ? generateFAQSchema(
+        faqs.map((f) => ({ question: f.question, answer: f.answer }))
+      )
+    : null;
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-      />
+      {schema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+        />
+      )}
       <div className="space-y-3">
         {faqs.map((faq, i) => (
           <motion.div
@@ -36,11 +41,14 @@ export function FAQSection({ faqs }: FAQProps) {
             className="border border-[#D9EEF2] rounded-xl overflow-hidden bg-white shadow-sm hover:border-[#F6C46A]/40 transition-colors"
           >
             <button
+              type="button"
               onClick={() => toggle(faq.id)}
               aria-expanded={openId === faq.id}
-              className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left font-semibold text-[#063B49] hover:text-[#F6C46A] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#F6C46A]"
+              className="w-full flex items-center justify-between gap-4 px-5 sm:px-6 py-4 sm:py-5 text-left font-semibold text-[#063B49] hover:text-[#F6C46A] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#F6C46A]"
             >
-              <span className="text-sm md:text-base">{faq.question}</span>
+              <h3 className="text-sm md:text-base font-semibold text-current leading-snug">
+                {faq.question}
+              </h3>
               <HiChevronDown
                 size={20}
                 className={`shrink-0 text-[#F6C46A] transition-transform duration-300 ${
@@ -58,7 +66,7 @@ export function FAQSection({ faqs }: FAQProps) {
                   transition={{ duration: 0.3, ease: "easeInOut" }}
                   className="overflow-hidden"
                 >
-                  <p className="px-6 pb-5 text-[#607780] text-sm md:text-base leading-relaxed border-t border-[#D9EEF2] pt-4">
+                  <p className="px-5 sm:px-6 pb-5 text-[#607780] text-sm md:text-base leading-relaxed border-t border-[#D9EEF2] pt-4">
                     {faq.answer}
                   </p>
                 </motion.div>

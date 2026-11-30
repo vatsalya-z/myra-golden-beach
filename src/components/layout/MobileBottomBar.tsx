@@ -6,6 +6,7 @@ import { siteConfig } from "@/data/site";
 import { buildWhatsAppUrl, buildGeneralWhatsAppMessage } from "@/lib/whatsapp";
 import { useMobileApp } from "@/components/mobile/MobileAppProvider";
 import { triggerHaptic } from "@/lib/haptics";
+import { trackContactClick } from "@/lib/analytics";
 
 export function MobileBottomBar() {
   const { openBookingSheet } = useMobileApp();
@@ -33,7 +34,10 @@ export function MobileBottomBar() {
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          onClick={() => triggerHaptic(10)}
+          onClick={() => {
+            triggerHaptic(10);
+            trackContactClick("whatsapp", "mobile_bottom_bar");
+          }}
           aria-label="Enquire via WhatsApp"
           className="relative flex flex-col items-center justify-center -mt-4 active:scale-90 transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] rounded-xl"
         >
@@ -48,7 +52,10 @@ export function MobileBottomBar() {
         {/* Button 3: Call */}
         <a
           href={`tel:${siteConfig.phone}`}
-          onClick={() => triggerHaptic(10)}
+          onClick={() => {
+            triggerHaptic(10);
+            trackContactClick("phone", "mobile_bottom_bar");
+          }}
           aria-label={`Call ${siteConfig.phoneDisplay}`}
           className="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-white/90 hover:text-[#F6C46A] active:scale-90 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6C46A]"
         >

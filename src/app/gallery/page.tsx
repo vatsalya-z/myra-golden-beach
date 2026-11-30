@@ -3,23 +3,19 @@ import { SectionHeading } from "@/components/common/SectionHeading";
 import { FadeIn } from "@/components/animations/FadeIn";
 import { generateMetadata } from "@/lib/metadata";
 import { generateBreadcrumbSchema, generateWebPageSchema } from "@/lib/schema";
+import { pageMetadataMap } from "@/data/seo/pageMetadata";
 import { GalleryHero } from "@/components/gallery/GalleryHero";
 import { GalleryGrid } from "@/components/gallery/GalleryGrid";
 import { RelatedPages } from "@/components/common/RelatedPages";
 
+const galleryMeta = pageMetadataMap["/gallery"];
+
 export const metadata: Metadata = generateMetadata({
-  title: "MYRA Golden Beach Resort Gallery | Rooms, Pool & Resort Photos",
-  description:
-    "Explore authentic high-resolution photographs of MYRA Golden Beach Resort, including beachfront cottages, swimming pool, dining spaces, lawn and room interiors near Chirala.",
+  title: galleryMeta.title,
+  description: galleryMeta.description,
   path: "/gallery",
-  keywords: [
-    "MYRA Golden Beach Resort gallery",
-    "chirala beach resort photos",
-    "swimming pool photos myra resort",
-    "beach cottage photos andhra pradesh",
-    "resort room images chirala",
-    "real photos myra resort",
-  ],
+  image: "/images/beach/myra-beach-arch-selfie-point.jpg",
+  keywords: galleryMeta.keywords,
 });
 
 export default function GalleryPage() {
@@ -28,11 +24,11 @@ export default function GalleryPage() {
     { name: "Gallery", href: "/gallery" },
   ]);
   const webPageSchema = generateWebPageSchema({
-    title: "MYRA Golden Beach Resort Gallery | Rooms, Pool & Resort Photos",
-    description:
-      "Explore authentic high-resolution photographs of MYRA Golden Beach Resort, including beachfront cottages, swimming pool, dining spaces, lawn and room interiors near Chirala.",
+    title: galleryMeta.title,
+    description: galleryMeta.description,
     path: "/gallery",
     image: "/images/beach/myra-beach-arch-selfie-point.jpg",
+    pageType: "ImageGallery",
   });
 
   return (

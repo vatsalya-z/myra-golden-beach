@@ -16,6 +16,8 @@ import { MobileBottomBar } from "@/components/layout/MobileBottomBar";
 import { PageTransition } from "@/components/animations/PageTransition";
 import { OceanWaterEffect } from "@/components/animations/OceanWaterEffect";
 import { MobileAppProvider } from "@/components/mobile/MobileAppProvider";
+import { AnalyticsTracker } from "@/components/analytics/AnalyticsTracker";
+import { getCanonicalUrl } from "@/lib/seo/canonical";
 
 export const viewport: Viewport = {
   themeColor: THEME_COLOR,
@@ -71,7 +73,16 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
-    googleBot: { index: true, follow: true },
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  alternates: {
+    canonical: getCanonicalUrl("/"),
   },
   openGraph: {
     type: "website",
@@ -163,6 +174,7 @@ export default function RootLayout({
             <ScrollToTop />
           </div>
         </MobileAppProvider>
+        <AnalyticsTracker />
         <Script
           src="https://www.googletagmanager.com/gtm.js?id=GTM-P4QXLC8C"
           strategy="afterInteractive"
@@ -171,6 +183,13 @@ export default function RootLayout({
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
+            gtag('consent', 'default', {
+              analytics_storage: 'granted',
+              ad_storage: 'denied',
+              ad_user_data: 'denied',
+              ad_personalization: 'denied',
+              wait_for_update: 500
+            });
             gtag('js', new Date());
           `}
         </Script>

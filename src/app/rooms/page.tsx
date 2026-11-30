@@ -4,27 +4,31 @@ import { FaPhoneAlt } from "react-icons/fa";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { FadeIn } from "@/components/animations/FadeIn";
 import { generateMetadata } from "@/lib/metadata";
-import { generateBreadcrumbSchema, generateWebPageSchema } from "@/lib/schema";
+import {
+  generateBreadcrumbSchema,
+  generateFAQSchema,
+  generateRoomsCatalogSchema,
+  generateWebPageSchema,
+} from "@/lib/schema";
 import { rooms } from "@/data/rooms";
+import { stayPackages } from "@/data/packages";
+import { roomsFaqs } from "@/data/faqs";
+import { pageMetadataMap } from "@/data/seo/pageMetadata";
 import { siteConfig } from "@/data/site";
 import { EnquiryForm } from "@/components/common/EnquiryForm";
+import { FAQSection } from "@/components/common/FAQ";
 import { RoomsExplorer } from "@/components/rooms/RoomsExplorer";
 import { StayPackagesSection } from "@/components/rooms/StayPackagesSection";
 import { RelatedPages } from "@/components/common/RelatedPages";
 
+const roomsMeta = pageMetadataMap["/rooms"];
+
 export const metadata: Metadata = generateMetadata({
-  title: "Rooms & Holiday Packages | MYRA Golden Beach Resort",
-  description:
-    "Explore 10 luxury coastal stays, villas & cottages plus 6 curated holiday packages at MYRA Golden Beach Resort near Chirala, Andhra Pradesh.",
+  title: roomsMeta.title,
+  description: roomsMeta.description,
   path: "/rooms",
-  keywords: [
-    "rooms at MYRA Golden Beach Resort",
-    "beachfront cottage chirala",
-    "honeymoon suite chirala beach resort",
-    "poolside room chirala",
-    "family holiday package andhra pradesh",
-    "resort rooms chirala andhra pradesh",
-  ],
+  image: "/images/rooms/myra-cottage-interior-hd.jpg",
+  keywords: roomsMeta.keywords,
 });
 
 export default function RoomsPage() {
@@ -33,12 +37,13 @@ export default function RoomsPage() {
     { name: "Rooms & Packages", href: "/rooms" },
   ]);
   const webPageSchema = generateWebPageSchema({
-    title: "Rooms & Holiday Packages | MYRA Golden Beach Resort",
-    description:
-      "Explore luxury coastal rooms, cottages, suites and curated stay packages at MYRA Golden Beach Resort near Chirala, Andhra Pradesh.",
+    title: roomsMeta.title,
+    description: roomsMeta.description,
     path: "/rooms",
     image: "/images/rooms/myra-cottage-interior-hd.jpg",
   });
+  const catalogSchema = generateRoomsCatalogSchema(rooms, stayPackages);
+  const roomsFaqSchema = generateFAQSchema(roomsFaqs, "/rooms");
 
   return (
     <>
@@ -49,6 +54,14 @@ export default function RoomsPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(catalogSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(roomsFaqSchema) }}
       />
 
       {/* Full-width Coastal Luxury Hero */}
@@ -87,11 +100,53 @@ export default function RoomsPage() {
         </div>
       </section>
 
-      {/* Interactive Filter & 6 Coastal Stays */}
+      {/* Interactive Filter & 10 Coastal Stays */}
       <RoomsExplorer rooms={rooms} />
 
       {/* Curated Stay Packages */}
       <StayPackagesSection />
+
+      {/* AEO Quick Comparison Table for AI & Guest Clarity */}
+      <section className="py-12 md:py-16 bg-[#F9FBFC] border-t border-[#D9EEF2]" aria-labelledby="rooms-compare-heading">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6">
+          <FadeIn>
+            <SectionHeading
+              id="rooms-compare-heading"
+              eyebrow="Quick Comparison"
+              title="Compare All Stays at MYRA Golden Beach Resort"
+              subtitle="Every stay category near Chirala includes air conditioning, high-speed Wi-Fi, 24-hour hot water, swimming pool access, and complimentary on-site parking."
+            />
+          </FadeIn>
+
+          <div className="mt-8 overflow-x-auto bg-white rounded-2xl border border-[#D9EEF2] shadow-sm">
+            <table className="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr className="bg-[#063B49] text-white">
+                  <th className="py-3.5 px-4 font-semibold">Room / Stay Category</th>
+                  <th className="py-3.5 px-4 font-semibold">Size</th>
+                  <th className="py-3.5 px-4 font-semibold">Max Capacity</th>
+                  <th className="py-3.5 px-4 font-semibold">View</th>
+                  <th className="py-3.5 px-4 font-semibold">Bedding</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#D9EEF2] text-[#17313B]">
+                {rooms.map((room) => (
+                  <tr key={room.id} className="hover:bg-[#E8F6F7]/50 transition-colors">
+                    <td className="py-3 px-4 font-semibold text-[#063B49]">{room.name}</td>
+                    <td className="py-3 px-4 text-[#607780]">{room.size || "—"}</td>
+                    <td className="py-3 px-4 text-[#607780]">
+                      {room.capacity.adults} Adults
+                      {room.capacity.children ? ` + ${room.capacity.children} Child` : ""}
+                    </td>
+                    <td className="py-3 px-4 text-[#607780]">{room.view || "Resort View"}</td>
+                    <td className="py-3 px-4 text-[#607780]">{room.bedType || "King / Queen Bed"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
 
       {/* Direct Enquiry Form (Android Native Elevated Card) */}
       <section id="room-enquiry" className="py-10 sm:py-14 md:py-20 bg-[#E8F6F7] scroll-mt-20">
@@ -129,6 +184,23 @@ export default function RoomsPage() {
             <div className="p-4 sm:p-6 md:p-8">
               <EnquiryForm />
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Rooms & Stay Packages FAQs */}
+      <section className="py-14 md:py-20 bg-[#F9FBFC]" aria-labelledby="rooms-faq-heading">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6">
+          <FadeIn>
+            <SectionHeading
+              id="rooms-faq-heading"
+              eyebrow="Stay Questions"
+              title="Rooms &amp; Packages FAQs"
+              subtitle="Quick answers on room amenities, couple cottages, family suites, and direct WhatsApp reservations."
+            />
+          </FadeIn>
+          <div className="mt-8">
+            <FAQSection faqs={roomsFaqs} includeSchema={false} />
           </div>
         </div>
       </section>

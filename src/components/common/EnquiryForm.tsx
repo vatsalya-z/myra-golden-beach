@@ -9,6 +9,7 @@ import { HiArrowPath, HiChevronDown, HiMinus, HiPlus } from "react-icons/hi2";
 import { enquirySchema, type EnquiryFormSchema } from "@/lib/validation";
 import { buildEnquiryWhatsAppMessage, buildWhatsAppUrl } from "@/lib/whatsapp";
 import { triggerHaptic } from "@/lib/haptics";
+import { trackLeadGenerated } from "@/lib/analytics";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { rooms } from "@/data/rooms";
 import { stayPackages } from "@/data/packages";
@@ -72,6 +73,7 @@ export function EnquiryForm() {
     const url = buildWhatsAppUrl(message);
     setLastWhatsAppUrl(url);
     setRedirected(true);
+    trackLeadGenerated("enquiry_form", data.roomPreference);
 
     window.open(url, "_blank", "noopener,noreferrer");
   };

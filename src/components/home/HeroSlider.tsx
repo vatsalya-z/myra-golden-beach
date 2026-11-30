@@ -90,7 +90,7 @@ export function HeroSlider() {
             alt={slide.imageAlt}
             fill
             priority={slide.id === 1}
-            loading={slide.id === 1 ? "eager" : "lazy"}
+            loading="eager"
             quality={95}
             className="hidden md:block object-cover object-center w-full h-full"
             sizes="100vw"
@@ -101,7 +101,7 @@ export function HeroSlider() {
             alt={slide.imageAlt}
             fill
             priority={slide.id === 1}
-            loading={slide.id === 1 ? "eager" : "lazy"}
+            loading="eager"
             quality={95}
             className="block md:hidden object-cover object-center w-full h-full"
             sizes="100vw"

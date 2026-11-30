@@ -10,7 +10,6 @@ import { generateMetadata as genMeta } from "@/lib/metadata";
 import { generateBlogPostSchema, generateBreadcrumbSchema } from "@/lib/schema";
 import { blogPosts } from "@/data/blogPosts";
 import { formatDate } from "@/lib/utils";
-import { SITE_NAME } from "@/lib/constants";
 import { RelatedPages } from "@/components/common/RelatedPages";
 
 interface PageProps {
@@ -27,11 +26,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!post) return {};
 
   return genMeta({
-    title: `${post.title} | ${SITE_NAME} Blog`,
+    title: post.title,
     description: post.excerpt,
     path: `/blog/${post.slug}`,
     image: post.coverImage,
     keywords: post.tags,
+    type: "article",
+    publishedTime: post.publishedAt,
+    modifiedTime: post.updatedAt || post.publishedAt,
   });
 }
 
@@ -47,6 +49,8 @@ export default async function BlogPostPage({ params }: PageProps) {
     coverImage: post.coverImage,
     publishedAt: post.publishedAt,
     updatedAt: post.updatedAt,
+    category: post.category,
+    tags: post.tags,
   });
 
   const breadcrumbSchema = generateBreadcrumbSchema([

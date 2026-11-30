@@ -17,6 +17,7 @@ export function buildBreadcrumbs(path: string, customTitle?: string): Breadcrumb
       .replace(/\b\w/g, (char) => char.toUpperCase());
 
     if (segment === "rooms") label = "Rooms & Packages";
+    if (segment === "facilities") label = "Facilities";
     if (segment === "about") label = "About Us";
     if (segment === "contact") label = "Contact Us";
     if (segment === "gallery") label = "Gallery";

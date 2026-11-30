@@ -8,19 +8,16 @@ import { BeachExperienceSection } from "@/components/common/BeachExperienceSecti
 import { RelatedPages } from "@/components/common/RelatedPages";
 import { generateMetadata } from "@/lib/metadata";
 import { generateBreadcrumbSchema, generateWebPageSchema } from "@/lib/schema";
+import { pageMetadataMap } from "@/data/seo/pageMetadata";
+
+const aboutMeta = pageMetadataMap["/about"];
 
 export const metadata: Metadata = generateMetadata({
-  title: "About MYRA Golden Beach Resort | Resort & Hospitality in Andhra Pradesh",
-  description:
-    "Discover MYRA Golden Beach Resort, its warm hospitality, comfortable accommodation, resort facilities and coastal stay experience near Chirala, Andhra Pradesh.",
+  title: aboutMeta.title,
+  description: aboutMeta.description,
   path: "/about",
-  keywords: [
-    "about MYRA Golden Beach Resort",
-    "coastal resort Andhra Pradesh",
-    "beach resort near Chirala",
-    "resort hospitality Chirala",
-    "eco friendly beach cottages",
-  ],
+  image: "/images/gmaps/myra-beach-cottages.jpg",
+  keywords: aboutMeta.keywords,
 });
 
 export default function AboutPage() {
@@ -29,9 +26,8 @@ export default function AboutPage() {
     { name: "About Us", href: "/about" },
   ]);
   const webPageSchema = generateWebPageSchema({
-    title: "About MYRA Golden Beach Resort | Resort & Hospitality in Andhra Pradesh",
-    description:
-      "Discover MYRA Golden Beach Resort, its warm hospitality, comfortable accommodation, resort facilities and coastal stay experience near Chirala, Andhra Pradesh.",
+    title: aboutMeta.title,
+    description: aboutMeta.description,
     path: "/about",
     image: "/images/gmaps/myra-beach-cottages.jpg",
   });

@@ -8,23 +8,19 @@ import { EnquiryForm } from "@/components/common/EnquiryForm";
 import { FadeIn } from "@/components/animations/FadeIn";
 import { generateMetadata } from "@/lib/metadata";
 import { generateBreadcrumbSchema, generateWebPageSchema } from "@/lib/schema";
+import { pageMetadataMap } from "@/data/seo/pageMetadata";
 import { siteConfig } from "@/data/site";
 import { buildWhatsAppUrl, buildGeneralWhatsAppMessage } from "@/lib/whatsapp";
 import { RelatedPages } from "@/components/common/RelatedPages";
 
+const contactMeta = pageMetadataMap["/contact"];
+
 export const metadata: Metadata = generateMetadata({
-  title: "Contact MYRA Golden Beach Resort | Location & Booking Enquiry",
-  description:
-    "Contact MYRA Golden Beach Resort for room availability, stay enquiries, directions and facility details near Chirala, Andhra Pradesh. Call or message via WhatsApp.",
+  title: contactMeta.title,
+  description: contactMeta.description,
   path: "/contact",
-  keywords: [
-    "contact MYRA Golden Beach Resort",
-    "MYRA resort phone number",
-    "MYRA golden beach resort address",
-    "book myra golden beach resort whatsapp",
-    "chirala resort contact",
-    "how to reach myra resort chirala",
-  ],
+  image: "/images/hero/contact-reception-desktop.jpg",
+  keywords: contactMeta.keywords,
 });
 
 export default function ContactPage() {
@@ -34,11 +30,11 @@ export default function ContactPage() {
     { name: "Contact Us", href: "/contact" },
   ]);
   const webPageSchema = generateWebPageSchema({
-    title: "Contact MYRA Golden Beach Resort | Location & Booking Enquiry",
-    description:
-      "Contact MYRA Golden Beach Resort for room availability, stay enquiries, directions and facility details near Chirala, Andhra Pradesh. Call or message via WhatsApp.",
+    title: contactMeta.title,
+    description: contactMeta.description,
     path: "/contact",
-    image: "/images/resort/resort-1.jpg",
+    image: "/images/hero/contact-reception-desktop.jpg",
+    pageType: "ContactPage",
   });
 
   return (

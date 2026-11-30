@@ -15,7 +15,6 @@ export const attractions: Attraction[] = [
     description:
       "One of the most scenic and serene beaches along the Andhra Pradesh coastline. Vodarevu Beach is known for its expansive shoreline, gentle waves and peaceful atmosphere, making it ideal for morning walks and sunset viewing.",
     distance: "Nearby",
-    locationUrl: "https://maps.app.goo.gl/example",
     image: "/images/attractions/vodarevu-beach.jpg",
     category: "beach",
   },
@@ -25,7 +24,6 @@ export const attractions: Attraction[] = [
     description:
       "A popular coastal destination on the Bay of Bengal, Chirala Beach offers a beautiful stretch of golden sand and refreshing sea breezes. Perfect for a leisurely stroll or a peaceful evening by the sea.",
     distance: "Nearby",
-    locationUrl: "https://maps.app.goo.gl/example",
     image: "/images/attractions/chirala-beach.jpg",
     category: "beach",
   },

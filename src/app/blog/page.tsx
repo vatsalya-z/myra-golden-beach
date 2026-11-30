@@ -5,24 +5,24 @@ import { SectionHeading } from "@/components/common/SectionHeading";
 import { Button } from "@/components/common/Button";
 import { FadeIn } from "@/components/animations/FadeIn";
 import { generateMetadata } from "@/lib/metadata";
-import { generateBreadcrumbSchema, generateWebPageSchema } from "@/lib/schema";
+import {
+  generateBlogCollectionSchema,
+  generateBreadcrumbSchema,
+  generateWebPageSchema,
+} from "@/lib/schema";
+import { pageMetadataMap } from "@/data/seo/pageMetadata";
 import { blogPosts } from "@/data/blogPosts";
 import { formatDate } from "@/lib/utils";
 import { RelatedPages } from "@/components/common/RelatedPages";
 
+const blogMeta = pageMetadataMap["/blog"];
+
 export const metadata: Metadata = generateMetadata({
-  title: "Travel Blog | MYRA Golden Beach Resort",
-  description:
-    "Explore travel guides, beach holiday ideas, local attractions and useful information for planning a coastal getaway in Chirala and Andhra Pradesh.",
+  title: blogMeta.title,
+  description: blogMeta.description,
   path: "/blog",
-  keywords: [
-    "Chirala beach travel guide",
-    "andhra pradesh beach holidays blog",
-    "places to visit near chirala",
-    "vodarevu beach travel tips",
-    "coastal vacation andhra pradesh",
-    "weekend trip to chirala",
-  ],
+  image: "/images/blog/coastal-beauty-chirala.jpg",
+  keywords: blogMeta.keywords,
 });
 
 export default function BlogPage() {
@@ -34,12 +34,13 @@ export default function BlogPage() {
     { name: "Blog", href: "/blog" },
   ]);
   const webPageSchema = generateWebPageSchema({
-    title: "Travel Blog | MYRA Golden Beach Resort",
-    description:
-      "Explore travel guides, beach holiday ideas, local attractions and useful information for planning a coastal getaway in Chirala and Andhra Pradesh.",
+    title: blogMeta.title,
+    description: blogMeta.description,
     path: "/blog",
     image: "/images/blog/coastal-beauty-chirala.jpg",
+    pageType: "CollectionPage",
   });
+  const blogCollectionSchema = generateBlogCollectionSchema(blogPosts);
 
   return (
     <>
@@ -50,6 +51,10 @@ export default function BlogPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(blogCollectionSchema) }}
       />
       {/* Full-width Hero Section */}
       <section className="relative w-full h-[220px] sm:h-[270px] md:h-[440px] lg:h-[480px] overflow-hidden flex items-center justify-center" aria-label="Blog page hero">

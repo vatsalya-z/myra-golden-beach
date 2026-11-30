@@ -7,6 +7,7 @@ import { HiXMark, HiMapPin, HiShare, HiCheck } from "react-icons/hi2";
 import { siteConfig } from "@/data/site";
 import { buildWhatsAppUrl, buildGeneralWhatsAppMessage } from "@/lib/whatsapp";
 import { triggerHaptic } from "@/lib/haptics";
+import { trackLeadGenerated } from "@/lib/analytics";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { useMobileApp } from "./MobileAppProvider";
 
@@ -93,6 +94,7 @@ export function MobileBookingSheet() {
     ].join("\n");
 
     const url = buildWhatsAppUrl(message);
+    trackLeadGenerated("mobile_booking_sheet", roomType);
     window.open(url, "_blank", "noopener,noreferrer");
     closeBookingSheet();
   };

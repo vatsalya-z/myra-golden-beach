@@ -5,6 +5,7 @@ import { FaWhatsapp, FaPhoneAlt } from "react-icons/fa";
 import { motion } from "framer-motion";
 import { siteConfig } from "@/data/site";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { trackContactClick, trackLeadGenerated } from "@/lib/analytics";
 
 export function QuickBookingBar() {
   const [checkIn, setCheckIn] = useState("");
@@ -29,6 +30,7 @@ export function QuickBookingBar() {
     ].join("\n");
 
     const whatsappUrl = buildWhatsAppUrl(message);
+    trackLeadGenerated("quick_booking_bar", roomType);
     window.open(whatsappUrl, "_blank", "noopener,noreferrer");
   };
 
@@ -61,6 +63,7 @@ export function QuickBookingBar() {
               <span>Prefer to talk?</span>
               <a
                 href={`tel:${siteConfig.phone}`}
+                onClick={() => trackContactClick("phone", "quick_booking_bar")}
                 className="inline-flex items-center gap-1.5 text-[#F6C46A] font-semibold hover:underline"
               >
                 <FaPhoneAlt size={12} />

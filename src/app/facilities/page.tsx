@@ -2,34 +2,38 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { HiClock, HiSparkles, HiCalendarDays, HiShieldCheck } from "react-icons/hi2";
 import { facilities } from "@/data/facilities";
+import { facilitiesFaqs } from "@/data/faqs";
 import { FacilitiesExplorer } from "@/components/facilities/FacilitiesExplorer";
+import { FAQSection } from "@/components/common/FAQ";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { Button } from "@/components/common/Button";
 import { CoastalDecorations } from "@/components/common/CoastalDecorations";
 import { RelatedPages } from "@/components/common/RelatedPages";
 import { FadeIn } from "@/components/animations/FadeIn";
 import { generateMetadata } from "@/lib/metadata";
-import { generateBreadcrumbSchema, generateWebPageSchema } from "@/lib/schema";
+import {
+  generateBreadcrumbSchema,
+  generateFacilitiesSchema,
+  generateFAQSchema,
+  generateWebPageSchema,
+} from "@/lib/schema";
+import { pageMetadataMap } from "@/data/seo/pageMetadata";
+
+const facilitiesMeta = pageMetadataMap["/facilities"];
 
 export const metadata: Metadata = generateMetadata({
-  title: "Resort Facilities & Experiences | MYRA Golden Beach Resort",
-  description:
-    "Explore swimming pool with waterfall, direct Chirala beach access, candlelight coastal dining, manicured gardens, high-speed Wi-Fi and 24/7 hospitality at MYRA Golden Beach Resort.",
+  title: facilitiesMeta.title,
+  description: facilitiesMeta.description,
   path: "/facilities",
-  keywords: [
-    "MYRA Golden Beach Resort facilities",
-    "swimming pool resort chirala",
-    "beachfront dining chirala",
-    "family resort amenities andhra pradesh",
-    "day outing resort chirala",
-  ],
+  image: "/images/facilities/pool-bg.jpg",
+  keywords: facilitiesMeta.keywords,
 });
 
 const GUEST_SERVICE_TIMINGS = [
   {
     icon: HiCalendarDays,
     label: "Check-in & Check-out",
-    value: "24/7 Reception · Express Assistance",
+    value: "Check-in 12:00 PM · Check-out 11:00 AM · 24/7 Reception",
   },
   {
     icon: HiSparkles,
@@ -44,7 +48,7 @@ const GUEST_SERVICE_TIMINGS = [
   {
     icon: HiShieldCheck,
     label: "Events & Day Outings",
-    value: "Custom Family & Corporate Passes",
+    value: "10:00 AM – 6:00 PM · Family & Corporate Passes",
   },
 ] as const;
 
@@ -54,12 +58,13 @@ export default function FacilitiesPage() {
     { name: "Facilities", href: "/facilities" },
   ]);
   const webPageSchema = generateWebPageSchema({
-    title: "Resort Facilities & Experiences | MYRA Golden Beach Resort",
-    description:
-      "Explore swimming pool with waterfall, direct Chirala beach access, candlelight coastal dining, manicured gardens and 24/7 hospitality at MYRA Golden Beach Resort.",
+    title: facilitiesMeta.title,
+    description: facilitiesMeta.description,
     path: "/facilities",
     image: "/images/facilities/pool-bg.jpg",
   });
+  const facilitiesSchema = generateFacilitiesSchema(facilities);
+  const faqSchema = generateFAQSchema(facilitiesFaqs, "/facilities");
 
   return (
     <>
@@ -70,6 +75,14 @@ export default function FacilitiesPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(facilitiesSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
       {/* Compact Coastal Hero */}
@@ -163,6 +176,23 @@ export default function FacilitiesPage() {
             <Button href="/contact" variant="ghost" size="lg" className="w-full sm:w-auto min-w-[190px]">
               Plan Your Stay
             </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Facilities FAQs */}
+      <section className="py-14 md:py-20 bg-[#F9FBFC]" aria-labelledby="facilities-faq-heading">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6">
+          <FadeIn>
+            <SectionHeading
+              id="facilities-faq-heading"
+              eyebrow="Facilities & Services"
+              title="Resort Amenities FAQs"
+              subtitle="Direct answers on pool hours, beach access, coastal dining, Wi-Fi connectivity, and group day passes."
+            />
+          </FadeIn>
+          <div className="mt-8">
+            <FAQSection faqs={facilitiesFaqs} includeSchema={false} />
           </div>
         </div>
       </section>

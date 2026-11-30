@@ -7,7 +7,7 @@ import { SITE_URL } from "@/lib/constants";
 export function getCanonicalUrl(path: string = "/"): string {
   const cleanPath = path.split("?")[0].split("#")[0];
   if (!cleanPath || cleanPath === "/") {
-    return `${SITE_URL}/`;
+    return SITE_URL;
   }
   const normalized = cleanPath.startsWith("/") ? cleanPath : `/${cleanPath}`;
   return `${SITE_URL}${normalized.replace(/\/+$/, "")}`;

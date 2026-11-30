@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SITE_NAME, SITE_URL, THEME_COLOR } from "./constants";
+import { getCanonicalUrl } from "./seo/canonical";
 
 export interface PageSEO {
   title: string;
@@ -8,6 +9,9 @@ export interface PageSEO {
   image?: string;
   keywords?: string[];
   noIndex?: boolean;
+  type?: "website" | "article";
+  publishedTime?: string;
+  modifiedTime?: string;
 }
 
 export function generateMetadata({
@@ -17,21 +21,27 @@ export function generateMetadata({
   image,
   keywords,
   noIndex = false,
+  type = "website",
+  publishedTime,
+  modifiedTime,
 }: PageSEO): Metadata {
-  const url = `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
+  const url = getCanonicalUrl(path);
   const ogImage = image
     ? image.startsWith("http")
       ? image
-      : `${SITE_URL}${image}`
+      : `${SITE_URL}${image.startsWith("/") ? image : `/${image}`}`
     : `${SITE_URL}/images/og-default.jpg`;
 
   return {
-    title,
+    title: path === "/" ? { absolute: title } : title,
     description,
     keywords: keywords && keywords.length > 0 ? keywords.join(", ") : undefined,
     metadataBase: new URL(SITE_URL),
     alternates: {
       canonical: url,
+      languages: {
+        "en-IN": url,
+      },
     },
     robots: noIndex
       ? { index: false, follow: false }
@@ -60,7 +70,13 @@ export function generateMetadata({
         },
       ],
       locale: "en_IN",
-      type: "website",
+      type,
+      ...(type === "article" && publishedTime
+        ? {
+            publishedTime,
+            ...(modifiedTime ? { modifiedTime } : {}),
+          }
+        : {}),
     },
     twitter: {
       card: "summary_large_image",

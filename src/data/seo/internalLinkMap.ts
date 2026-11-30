@@ -21,6 +21,12 @@ export const internalLinkMap: InternalLinkTarget[] = [
   },
   {
     sourcePath: "/",
+    targetPath: "/facilities",
+    anchorText: "Resort Facilities",
+    context: "PoolSection, DiningSection, and Amenities connecting to facilities showcase",
+  },
+  {
+    sourcePath: "/",
     targetPath: "/gallery",
     anchorText: "View Full Gallery",
     context: "GalleryPreview section featuring pool, beach arch, and cottages",
@@ -47,6 +53,25 @@ export const internalLinkMap: InternalLinkTarget[] = [
   },
 
   // Rooms outgoing links
+  {
+    sourcePath: "/rooms",
+    targetPath: "/facilities",
+    anchorText: "Explore Facilities",
+    context: "Cross-linking stay options to swimming pool, dining, and beach access",
+  },
+  // Facilities outgoing links
+  {
+    sourcePath: "/facilities",
+    targetPath: "/rooms",
+    anchorText: "Rooms & Packages",
+    context: "Connecting facility exploration directly to accommodation categories",
+  },
+  {
+    sourcePath: "/facilities",
+    targetPath: "/contact",
+    anchorText: "Plan Your Stay",
+    context: "Direct booking and day-outing enquiries from facilities overview",
+  },
   {
     sourcePath: "/rooms",
     targetPath: "/contact",

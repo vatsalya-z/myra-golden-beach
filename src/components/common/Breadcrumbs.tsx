@@ -10,21 +10,26 @@ interface BreadcrumbItem {
 interface BreadcrumbsProps {
   items: BreadcrumbItem[];
   light?: boolean;
+  includeSchema?: boolean;
 }
 
-export function Breadcrumbs({ items, light = false }: BreadcrumbsProps) {
+export function Breadcrumbs({ items, light = false, includeSchema = false }: BreadcrumbsProps) {
   const allItems = [{ label: "Home", href: "/" }, ...items];
 
-  const schema = generateBreadcrumbSchema(
-    allItems.map((item) => ({ name: item.label, href: item.href }))
-  );
+  const schema = includeSchema
+    ? generateBreadcrumbSchema(
+        allItems.map((item) => ({ name: item.label, href: item.href }))
+      )
+    : null;
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-      />
+      {schema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+        />
+      )}
       <nav
         aria-label="Breadcrumb"
         className={`flex items-center flex-wrap gap-1 text-xs sm:text-sm ${

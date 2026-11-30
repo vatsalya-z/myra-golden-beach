@@ -1,4 +1,9 @@
-import { SITE_NAME, SITE_URL, PHONE, ADDRESS, GOOGLE_BUSINESS_PROFILE } from "./constants";
+import { SITE_NAME, SITE_URL, PHONE, GOOGLE_BUSINESS_PROFILE } from "./constants";
+import { getCanonicalUrl } from "./seo/canonical";
+import type { Room } from "@/types/room";
+import type { StayPackage } from "@/data/packages";
+import type { FacilityItem } from "@/data/facilities";
+import type { BlogPost } from "@/types/blog";
 
 export function generateHotelSchema() {
   return {
@@ -9,9 +14,12 @@ export function generateHotelSchema() {
     legalName: "MYRA Golden Beach Resort",
     alternateName: ["MYRA Resort Chirala", "MYRA Beach Resort"],
     description:
-      "MYRA Golden Beach Resort is a premium beachfront coastal resort near Chirala in Andhra Pradesh, featuring comfortable air-conditioned rooms, an outdoor swimming pool with waterfall, multi-cuisine restaurant, lush palm gardens and direct beach access on the Bay of Bengal coastline.",
-    url: SITE_URL,
+      "MYRA Golden Beach Resort is a beachfront coastal resort in Kotha Peta Rural near Chirala, Andhra Pradesh, featuring 10 stay categories including beachfront bamboo cottages, private courtyard villas, ocean-view suites, an illuminated swimming pool with stone waterfall, multi-cuisine coastal restaurant, lush palm gardens and direct Bay of Bengal beach access.",
+    url: `${SITE_URL}/`,
     telephone: PHONE,
+    parentOrganization: {
+      "@id": `${SITE_URL}/#organization`,
+    },
     address: {
       "@type": "PostalAddress",
       streetAddress: "RC3F+QW, Kotha Peta Rural",
@@ -26,21 +34,21 @@ export function generateHotelSchema() {
       longitude: 80.4248125,
     },
     image: [
-      `${SITE_URL}/images/rooms/myra-deluxe-room-ac.jpg`,
+      `${SITE_URL}/images/rooms/myra-cottage-interior-hd.jpg`,
       `${SITE_URL}/images/beach/myra-beach-arch-selfie-point.jpg`,
       `${SITE_URL}/images/amenities/resort-pool-illuminated.jpg`,
-      `${SITE_URL}/images/gmaps/myra-beach-cottages.jpg`,
+      `${SITE_URL}/images/rooms/myra-deluxe-room-ac.jpg`,
     ],
     amenityFeature: [
-      { "@type": "LocationFeatureSpecification", name: "Swimming Pool", value: true },
-      { "@type": "LocationFeatureSpecification", name: "Kids Splash Pool", value: true },
+      { "@type": "LocationFeatureSpecification", name: "Illuminated Swimming Pool & Waterfall", value: true },
+      { "@type": "LocationFeatureSpecification", name: "Kids Shallow Splash Pool", value: true },
       { "@type": "LocationFeatureSpecification", name: "Free High-Speed Wi-Fi", value: true },
-      { "@type": "LocationFeatureSpecification", name: "Multi-Cuisine Restaurant", value: true },
-      { "@type": "LocationFeatureSpecification", name: "Free Guest Parking", value: true },
-      { "@type": "LocationFeatureSpecification", name: "Direct Beach Access", value: true },
-      { "@type": "LocationFeatureSpecification", name: "Tropical Garden & Sun Deck", value: true },
+      { "@type": "LocationFeatureSpecification", name: "Coastal Multi-Cuisine Restaurant", value: true },
+      { "@type": "LocationFeatureSpecification", name: "Free Secure On-Site Parking", value: true },
+      { "@type": "LocationFeatureSpecification", name: "Private Direct Beach Access", value: true },
+      { "@type": "LocationFeatureSpecification", name: "Lush Garden Lawns & Palm Promenade", value: true },
       { "@type": "LocationFeatureSpecification", name: "Individual Air Conditioning", value: true },
-      { "@type": "LocationFeatureSpecification", name: "24-Hour Reception & Support", value: true },
+      { "@type": "LocationFeatureSpecification", name: "24/7 Reception & Concierge", value: true },
       { "@type": "LocationFeatureSpecification", name: "Continuous Power Backup", value: true },
       { "@type": "LocationFeatureSpecification", name: "Daily Housekeeping", value: true },
     ],
@@ -49,12 +57,10 @@ export function generateHotelSchema() {
     priceRange: "₹₹",
     currenciesAccepted: "INR",
     paymentAccepted: "Cash, Credit Card, Debit Card, UPI, Net Banking",
-    servesCuisine: ["Andhra", "South Indian", "North Indian", "Multi-cuisine"],
+    servesCuisine: ["Andhra", "Coastal Seafood", "South Indian", "North Indian", "Multi-cuisine"],
     hasMap: GOOGLE_BUSINESS_PROFILE,
-    sameAs: [
-      GOOGLE_BUSINESS_PROFILE,
-      "https://myragoldenbeachresort.co.in",
-    ],
+    sameAs: [GOOGLE_BUSINESS_PROFILE],
+    inLanguage: "en-IN",
   };
 }
 
@@ -64,8 +70,11 @@ export function generateOrganizationSchema() {
     "@type": "Organization",
     "@id": `${SITE_URL}/#organization`,
     name: SITE_NAME,
-    url: SITE_URL,
-    logo: `${SITE_URL}/logo/logo.png`,
+    url: `${SITE_URL}/`,
+    logo: {
+      "@type": "ImageObject",
+      url: `${SITE_URL}/logo/logo.png`,
+    },
     image: `${SITE_URL}/images/rooms/myra-deluxe-room-ac.jpg`,
     telephone: PHONE,
     address: {
@@ -83,9 +92,7 @@ export function generateOrganizationSchema() {
       areaServed: "IN",
       availableLanguage: ["English", "Telugu", "Hindi"],
     },
-    sameAs: [
-      GOOGLE_BUSINESS_PROFILE,
-    ],
+    sameAs: [GOOGLE_BUSINESS_PROFILE],
   };
 }
 
@@ -95,7 +102,7 @@ export function generateWebSiteSchema() {
     "@type": "WebSite",
     "@id": `${SITE_URL}/#website`,
     name: SITE_NAME,
-    url: SITE_URL,
+    url: `${SITE_URL}/`,
     publisher: {
       "@id": `${SITE_URL}/#organization`,
     },
@@ -108,16 +115,24 @@ export function generateWebPageSchema({
   description,
   path,
   image,
+  pageType = "WebPage",
 }: {
   title: string;
   description: string;
   path: string;
   image?: string;
+  pageType?: "WebPage" | "ContactPage" | "CollectionPage" | "ImageGallery";
 }) {
-  const url = `${SITE_URL}${path}`;
+  const url = getCanonicalUrl(path);
+  const imageUrl = image
+    ? image.startsWith("http")
+      ? image
+      : `${SITE_URL}${image.startsWith("/") ? image : `/${image}`}`
+    : `${SITE_URL}/images/og-default.jpg`;
+
   return {
     "@context": "https://schema.org",
-    "@type": "WebPage",
+    "@type": pageType,
     "@id": `${url}#webpage`,
     url,
     name: title,
@@ -130,7 +145,7 @@ export function generateWebPageSchema({
     },
     primaryImageOfPage: {
       "@type": "ImageObject",
-      url: image || `${SITE_URL}/images/rooms/myra-deluxe-room-ac.jpg`,
+      url: imageUrl,
     },
     inLanguage: "en-IN",
   };
@@ -139,24 +154,28 @@ export function generateWebPageSchema({
 export function generateBreadcrumbSchema(
   items: { name: string; href: string }[]
 ) {
+  const lastHref = items[items.length - 1]?.href || "/";
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
+    "@id": `${getCanonicalUrl(lastHref)}#breadcrumb`,
     itemListElement: items.map((item, idx) => ({
       "@type": "ListItem",
       position: idx + 1,
       name: item.name,
-      item: `${SITE_URL}${item.href}`,
+      item: getCanonicalUrl(item.href),
     })),
   };
 }
 
 export function generateFAQSchema(
-  faqs: { question: string; answer: string }[]
+  faqs: { question: string; answer: string }[],
+  path: string = "/"
 ) {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    "@id": `${getCanonicalUrl(path)}#faq`,
     mainEntity: faqs.map((faq) => ({
       "@type": "Question",
       name: faq.question,
@@ -168,6 +187,114 @@ export function generateFAQSchema(
   };
 }
 
+export function generateRoomsCatalogSchema(
+  roomsList: Room[],
+  packagesList: StayPackage[]
+) {
+  const roomsUrl = getCanonicalUrl("/rooms");
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "@id": `${roomsUrl}#accommodation-list`,
+    name: `Accommodation & Packages at ${SITE_NAME}`,
+    url: roomsUrl,
+    numberOfItems: roomsList.length + packagesList.length,
+    itemListElement: [
+      ...roomsList.map((room, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        item: {
+          "@type": "HotelRoom",
+          "@id": `${roomsUrl}#${room.id}`,
+          name: room.name,
+          description: room.description,
+          image: `${SITE_URL}${room.images[0]}`,
+          url: `${roomsUrl}#${room.id}`,
+          bed: room.bedType
+            ? {
+                "@type": "BedDetails",
+                typeOfBed: room.bedType,
+              }
+            : undefined,
+          occupancy: {
+            "@type": "QuantitativeValue",
+            maxValue:
+              room.capacity.adults + (room.capacity.children || 0),
+          },
+          amenityFeature: room.amenities.map((a) => ({
+            "@type": "LocationFeatureSpecification",
+            name: a.label,
+            value: true,
+          })),
+          containedInPlace: {
+            "@id": `${SITE_URL}/#resort`,
+          },
+        },
+      })),
+      ...packagesList.map((pkg, idx) => ({
+        "@type": "ListItem",
+        position: roomsList.length + idx + 1,
+        item: {
+          "@type": "Service",
+          "@id": `${roomsUrl}#package-${pkg.id}`,
+          name: `${pkg.name} (${pkg.duration})`,
+          description: `${pkg.tagline} Includes: ${pkg.inclusions.join(", ")}.`,
+          provider: {
+            "@id": `${SITE_URL}/#resort`,
+          },
+          serviceType: "Resort Stay Package",
+        },
+      })),
+    ],
+  };
+}
+
+export function generateFacilitiesSchema(facilitiesList: FacilityItem[]) {
+  const facilitiesUrl = getCanonicalUrl("/facilities");
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "@id": `${facilitiesUrl}#facilities-list`,
+    name: `Resort Facilities at ${SITE_NAME}`,
+    url: facilitiesUrl,
+    numberOfItems: facilitiesList.length,
+    itemListElement: facilitiesList.map((facility, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      item: {
+        "@type": "Service",
+        "@id": `${facilitiesUrl}#${facility.id}`,
+        name: facility.title,
+        serviceType: facility.category,
+        description: facility.description,
+        hoursAvailable: facility.timing,
+        image: `${SITE_URL}${facility.images[0]}`,
+        provider: {
+          "@id": `${SITE_URL}/#resort`,
+        },
+      },
+    })),
+  };
+}
+
+export function generateBlogCollectionSchema(posts: BlogPost[]) {
+  const blogUrl = getCanonicalUrl("/blog");
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "@id": `${blogUrl}#articles`,
+    name: `Coastal Stories & Travel Guides — ${SITE_NAME}`,
+    url: blogUrl,
+    numberOfItems: posts.length,
+    itemListElement: posts.map((post, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      url: getCanonicalUrl(`/blog/${post.slug}`),
+      name: post.title,
+    })),
+  };
+}
+
 export function generateBlogPostSchema(post: {
   title: string;
   excerpt: string;
@@ -175,33 +302,32 @@ export function generateBlogPostSchema(post: {
   coverImage: string;
   publishedAt: string;
   updatedAt?: string;
+  category?: string;
+  tags?: string[];
 }) {
+  const postUrl = getCanonicalUrl(`/blog/${post.slug}`);
   return {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
+    "@id": `${postUrl}#article`,
     headline: post.title,
     description: post.excerpt,
     image: `${SITE_URL}${post.coverImage}`,
-    url: `${SITE_URL}/blog/${post.slug}`,
+    url: postUrl,
     datePublished: post.publishedAt,
     dateModified: post.updatedAt || post.publishedAt,
+    ...(post.category ? { articleSection: post.category } : {}),
+    ...(post.tags && post.tags.length > 0 ? { keywords: post.tags.join(", ") } : {}),
+    inLanguage: "en-IN",
     mainEntityOfPage: {
       "@type": "WebPage",
-      "@id": `${SITE_URL}/blog/${post.slug}`,
+      "@id": `${postUrl}#webpage`,
     },
     author: {
-      "@type": "Organization",
-      name: SITE_NAME,
-      url: SITE_URL,
+      "@id": `${SITE_URL}/#organization`,
     },
     publisher: {
-      "@type": "Organization",
-      name: SITE_NAME,
-      url: SITE_URL,
-      logo: {
-        "@type": "ImageObject",
-        url: `${SITE_URL}/logo/logo.png`,
-      },
+      "@id": `${SITE_URL}/#organization`,
     },
   };
 }
